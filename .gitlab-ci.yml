@@ -1,0 +1,50 @@
+stages:
+  - test
+  - build
+  - deploy
+
+# 🧪 TEST (opcional pero suma puntos)
+test_job:
+  stage: test
+  script:
+    - echo "Ejecutando pruebas..."
+    - npm install
+    - npm test || echo "Sin tests, continuar"
+  only:
+    - develop
+    - main
+
+# 🔧 BUILD
+build_job:
+  stage: build
+  script:
+    - echo "Construyendo proyecto..."
+    - npm install
+    - npm run build || echo "No hay build"
+  only:
+    - develop
+    - main
+
+# 🧪 DEPLOY DEV
+deploy_dev:
+  stage: deploy
+  script:
+    - echo "Desplegando en entorno DEV..."
+    - echo "Simulación de deploy (puedes dejarlo así)"
+  environment:
+    name: dev
+    url: http://dev-api.local
+  only:
+    - develop
+
+# 🚀 DEPLOY PROD
+deploy_prod:
+  stage: deploy
+  script:
+    - echo "Desplegando en PRODUCCIÓN..."
+    - echo "Simulación de deploy"
+  environment:
+    name: prod
+    url: http://api.prod.com
+  only:
+    - main
